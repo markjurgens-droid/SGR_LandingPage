@@ -93,36 +93,6 @@ body::after {
   animation: pageFade 900ms ease-out both;
 }
 
-.page-shell::before,
-.page-shell::after {
-  content: "";
-  position: fixed;
-  pointer-events: none;
-}
-
-.page-shell::before {
-  inset: -18% -12%;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 38% 48%, rgba(247, 216, 137, 0.1), transparent 28%),
-    radial-gradient(ellipse at 62% 44%, rgba(158, 232, 255, 0.11), transparent 32%);
-  filter: blur(2.6rem);
-  opacity: 0.5;
-  animation: ambientDrift 26s ease-in-out infinite alternate;
-}
-
-.page-shell::after {
-  inset: 0;
-  z-index: -1;
-  background-image:
-    radial-gradient(circle, rgba(255, 248, 238, 0.18) 0 1px, transparent 1.4px),
-    radial-gradient(circle, rgba(158, 232, 255, 0.13) 0 1px, transparent 1.5px);
-  background-position: 18% 22%, 76% 64%;
-  background-size: 16rem 16rem, 22rem 22rem;
-  opacity: 0.13;
-  animation: particleDrift 38s linear infinite;
-}
-
 .login-card {
   position: relative;
   width: min(100%, 28.5rem);
@@ -166,7 +136,6 @@ body::after {
   filter: blur(1.35rem);
   opacity: 0.58;
   pointer-events: none;
-  animation: portalShimmer 18s ease-in-out infinite alternate;
 }
 
 .brand-lockup {
@@ -188,7 +157,6 @@ body::after {
     radial-gradient(circle, rgba(247, 216, 137, 0.18), rgba(158, 232, 255, 0.1) 48%, transparent 72%);
   filter: blur(1.65rem);
   opacity: 0.86;
-  animation: titleBloom 16s ease-in-out infinite alternate;
 }
 
 .eyebrow {
@@ -397,52 +365,6 @@ h1 {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes ambientDrift {
-  from {
-    opacity: 0.42;
-    transform: translate3d(-1.2rem, 0.5rem, 0) scale(1);
-  }
-
-  to {
-    opacity: 0.58;
-    transform: translate3d(1.1rem, -0.8rem, 0) scale(1.04);
-  }
-}
-
-@keyframes particleDrift {
-  from {
-    background-position: 18% 22%, 76% 64%;
-  }
-
-  to {
-    background-position: 24% 17%, 70% 70%;
-  }
-}
-
-@keyframes portalShimmer {
-  from {
-    opacity: 0.46;
-    transform: translateY(0) scale(0.98);
-  }
-
-  to {
-    opacity: 0.66;
-    transform: translateY(0.35rem) scale(1.02);
-  }
-}
-
-@keyframes titleBloom {
-  from {
-    opacity: 0.72;
-    transform: scale(0.98);
-  }
-
-  to {
-    opacity: 0.92;
-    transform: scale(1.04);
   }
 }
 
