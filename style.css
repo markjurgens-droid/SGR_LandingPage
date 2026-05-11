@@ -83,6 +83,8 @@ body::after {
 
 .page-shell {
   position: relative;
+  z-index: 0;
+  isolation: isolate;
   display: grid;
   min-height: 100vh;
   min-height: 100dvh;
@@ -91,13 +93,43 @@ body::after {
   animation: pageFade 900ms ease-out both;
 }
 
+.page-shell::before,
+.page-shell::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+}
+
+.page-shell::before {
+  inset: -18% -12%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 38% 48%, rgba(247, 216, 137, 0.1), transparent 28%),
+    radial-gradient(ellipse at 62% 44%, rgba(158, 232, 255, 0.11), transparent 32%);
+  filter: blur(2.6rem);
+  opacity: 0.5;
+  animation: ambientDrift 26s ease-in-out infinite alternate;
+}
+
+.page-shell::after {
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(circle, rgba(255, 248, 238, 0.18) 0 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(158, 232, 255, 0.13) 0 1px, transparent 1.5px);
+  background-position: 18% 22%, 76% 64%;
+  background-size: 16rem 16rem, 22rem 22rem;
+  opacity: 0.13;
+  animation: particleDrift 38s linear infinite;
+}
+
 .login-card {
   position: relative;
   width: min(100%, 28.5rem);
   max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
-  padding: clamp(2rem, 5.6vw, 3.25rem);
+  padding: clamp(2.15rem, 5.8vw, 3.45rem);
   text-align: center;
   border: 1px solid var(--glass-edge);
   border-radius: 1.85rem;
@@ -123,8 +155,23 @@ body::after {
   pointer-events: none;
 }
 
+.login-card::after {
+  content: "";
+  position: absolute;
+  inset: 8% 7% 28%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 248, 238, 0.09), transparent 34%),
+    radial-gradient(circle at 52% 55%, rgba(158, 232, 255, 0.08), transparent 52%);
+  filter: blur(1.35rem);
+  opacity: 0.58;
+  pointer-events: none;
+  animation: portalShimmer 18s ease-in-out infinite alternate;
+}
+
 .brand-lockup {
   position: relative;
+  z-index: 1;
   isolation: isolate;
 }
 
@@ -137,9 +184,11 @@ body::after {
   z-index: -1;
   height: 5.5rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(247, 216, 137, 0.14), rgba(158, 232, 255, 0.08) 48%, transparent 72%);
-  filter: blur(1.4rem);
-  opacity: 0.78;
+  background:
+    radial-gradient(circle, rgba(247, 216, 137, 0.18), rgba(158, 232, 255, 0.1) 48%, transparent 72%);
+  filter: blur(1.65rem);
+  opacity: 0.86;
+  animation: titleBloom 16s ease-in-out infinite alternate;
 }
 
 .eyebrow {
@@ -187,12 +236,14 @@ h1 {
 }
 
 .status-bubble {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.7rem;
   min-height: 2rem;
-  margin-bottom: clamp(1.85rem, 5.4vw, 2.35rem);
+  margin-bottom: clamp(2.15rem, 5.8vw, 2.65rem);
   padding: 0.42rem 0.82rem;
   border: 1px solid rgba(158, 232, 255, 0.22);
   border-radius: 999px;
@@ -241,6 +292,7 @@ h1 {
 
 .login-content {
   position: relative;
+  z-index: 1;
   padding-top: 0;
 }
 
@@ -251,10 +303,10 @@ h1 {
   justify-content: center;
   gap: 0.75rem;
   width: 100%;
-  min-height: 3.45rem;
-  padding: 0.9rem 1.15rem;
+  min-height: 3.1rem;
+  padding: 0.78rem 1.1rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 1.45rem;
   color: var(--button-text);
   background:
     linear-gradient(135deg, #fffdf7 0%, #f7d889 52%, #9ee8ff 100%);
@@ -330,7 +382,7 @@ h1 {
 
 .audience-note {
   margin: 1.05rem 0 0;
-  color: rgba(255, 248, 238, 0.46);
+  color: rgba(255, 248, 238, 0.54);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -345,6 +397,52 @@ h1 {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ambientDrift {
+  from {
+    opacity: 0.42;
+    transform: translate3d(-1.2rem, 0.5rem, 0) scale(1);
+  }
+
+  to {
+    opacity: 0.58;
+    transform: translate3d(1.1rem, -0.8rem, 0) scale(1.04);
+  }
+}
+
+@keyframes particleDrift {
+  from {
+    background-position: 18% 22%, 76% 64%;
+  }
+
+  to {
+    background-position: 24% 17%, 70% 70%;
+  }
+}
+
+@keyframes portalShimmer {
+  from {
+    opacity: 0.46;
+    transform: translateY(0) scale(0.98);
+  }
+
+  to {
+    opacity: 0.66;
+    transform: translateY(0.35rem) scale(1.02);
+  }
+}
+
+@keyframes titleBloom {
+  from {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 0.92;
+    transform: scale(1.04);
   }
 }
 
@@ -375,7 +473,7 @@ h1 {
 
   .login-card {
     border-radius: 1.35rem;
-    padding: 1.65rem;
+    padding: 1.8rem 1.55rem;
   }
 
   .subtitle {
@@ -387,11 +485,11 @@ h1 {
   }
 
   .status-bubble {
-    margin-bottom: 1.55rem;
+    margin-bottom: 1.8rem;
   }
 
   .google-button {
-    min-height: 3.25rem;
+    min-height: 3rem;
     font-size: 0.94rem;
   }
 }
