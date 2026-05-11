@@ -1,10 +1,10 @@
 :root {
   color-scheme: dark;
   --text: #fff8ee;
-  --muted: rgba(255, 248, 238, 0.76);
-  --soft: rgba(255, 248, 238, 0.58);
-  --glass: rgba(16, 20, 31, 0.56);
-  --glass-edge: rgba(255, 255, 255, 0.22);
+  --muted: rgba(255, 248, 238, 0.8);
+  --soft: rgba(255, 248, 238, 0.62);
+  --glass: rgba(12, 17, 29, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.24);
   --gold: #f7d889;
   --aqua: #9ee8ff;
   --button-text: #162031;
@@ -28,8 +28,9 @@ body {
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at 50% 20%, rgba(158, 232, 255, 0.22), transparent 32rem),
-    linear-gradient(135deg, #070914 0%, #10172b 44%, #05060b 100%);
+    radial-gradient(circle at 50% 16%, rgba(158, 232, 255, 0.24), transparent 30rem),
+    radial-gradient(circle at 18% 86%, rgba(247, 216, 137, 0.16), transparent 28rem),
+    linear-gradient(135deg, #060813 0%, #10172b 46%, #05060b 100%);
 }
 
 body.video-failed .bg-video {
@@ -44,9 +45,15 @@ body.video-failed .bg-video {
   height: 100vh;
   height: 100dvh;
   object-fit: cover;
+  opacity: 0;
   background:
     radial-gradient(circle at 50% 20%, rgba(158, 232, 255, 0.2), transparent 32rem),
     linear-gradient(135deg, #070914 0%, #10172b 44%, #05060b 100%);
+  transition: opacity 700ms ease;
+}
+
+body.video-ready .bg-video {
+  opacity: 1;
 }
 
 body::before,
@@ -60,17 +67,22 @@ body::after {
 body::before {
   z-index: -2;
   background:
-    linear-gradient(90deg, rgba(3, 5, 12, 0.7), rgba(3, 5, 12, 0.2) 48%, rgba(3, 5, 12, 0.72)),
-    linear-gradient(180deg, rgba(3, 5, 12, 0.46), rgba(3, 5, 12, 0.72));
+    linear-gradient(90deg, rgba(3, 5, 12, 0.74), rgba(3, 5, 12, 0.2) 48%, rgba(3, 5, 12, 0.74)),
+    linear-gradient(180deg, rgba(3, 5, 12, 0.34), rgba(3, 5, 12, 0.8));
 }
 
 body::after {
   z-index: -1;
   background:
-    radial-gradient(circle at center, transparent 0, rgba(0, 0, 0, 0.28) 68%, rgba(0, 0, 0, 0.68) 100%);
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at center, transparent 0, rgba(0, 0, 0, 0.3) 68%, rgba(0, 0, 0, 0.72) 100%);
+  background-size: 100% 3px, auto;
+  mix-blend-mode: screen;
+  opacity: 0.42;
 }
 
 .page-shell {
+  position: relative;
   display: grid;
   min-height: 100vh;
   min-height: 100dvh;
@@ -79,24 +91,49 @@ body::after {
   animation: pageFade 900ms ease-out both;
 }
 
+.ambient-frame {
+  position: absolute;
+  inset: clamp(0.75rem, 2vw, 1.35rem);
+  border: 1px solid rgba(255, 248, 238, 0.12);
+  border-radius: clamp(1.2rem, 4vw, 2.6rem);
+  box-shadow: inset 0 0 4rem rgba(158, 232, 255, 0.06);
+  pointer-events: none;
+}
+
 .login-card {
-  width: min(100%, 27rem);
+  position: relative;
+  width: min(100%, 28.5rem);
   max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
-  padding: clamp(1.7rem, 5vw, 2.6rem);
+  padding: clamp(1.65rem, 5vw, 2.75rem);
   text-align: center;
   border: 1px solid var(--glass-edge);
-  border-radius: 1.75rem;
+  border-radius: 1.85rem;
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.14), transparent 32%),
+    radial-gradient(circle at 18% 0%, rgba(247, 216, 137, 0.16), transparent 16rem),
+    radial-gradient(circle at 90% 22%, rgba(158, 232, 255, 0.14), transparent 13rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), transparent 34%),
     var(--glass);
   box-shadow:
-    0 1.25rem 4rem rgba(0, 0, 0, 0.48),
-    0 0 3.5rem rgba(158, 232, 255, 0.14),
+    0 1.5rem 4.5rem rgba(0, 0, 0, 0.54),
+    0 0 4.5rem rgba(158, 232, 255, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(1.35rem) saturate(125%);
   -webkit-backdrop-filter: blur(1.35rem) saturate(125%);
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.45rem;
+  pointer-events: none;
+}
+
+.brand-lockup {
+  position: relative;
 }
 
 .eyebrow,
@@ -116,24 +153,48 @@ p {
 }
 
 h1 {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.28rem;
   font-size: clamp(4rem, 18vw, 6.8rem);
   line-height: 0.9;
   letter-spacing: 0;
   text-shadow:
-    0 0 1.8rem rgba(247, 216, 137, 0.34),
-    0 0 3.5rem rgba(158, 232, 255, 0.24);
+    0 0 1.5rem rgba(247, 216, 137, 0.42),
+    0 0 3.6rem rgba(158, 232, 255, 0.28);
 }
 
 .subtitle {
-  margin-bottom: clamp(1.8rem, 6vw, 2.4rem);
+  margin-bottom: 1.15rem;
   color: var(--muted);
   font-size: clamp(1rem, 4.2vw, 1.22rem);
   font-weight: 600;
 }
 
+.signal-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: clamp(1.55rem, 5vw, 2rem);
+}
+
+.signal-row span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.35rem 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: rgba(255, 248, 238, 0.72);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .login-content {
-  padding-top: 1.35rem;
+  position: relative;
+  padding-top: 1.45rem;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
@@ -150,6 +211,7 @@ h2 {
 }
 
 .google-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -172,8 +234,23 @@ h2 {
   transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
 }
 
+.google-button::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent 44%);
+  pointer-events: none;
+}
+
+.google-button > span {
+  position: relative;
+  z-index: 1;
+}
+
 .google-button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   filter: brightness(1.06);
   box-shadow:
     0 1.05rem 2rem rgba(0, 0, 0, 0.34),
@@ -196,8 +273,16 @@ h2 {
   height: 1.6rem;
   place-items: center;
   border-radius: 50%;
-  color: #234;
   background: rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(22, 32, 49, 0.08);
+}
+
+.google-mark span {
+  background: linear-gradient(135deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75% 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
   font-weight: 800;
 }
 
@@ -210,7 +295,7 @@ h2 {
 }
 
 .prototype-note {
-  margin-top: 1.6rem;
+  margin-top: 1.55rem;
   color: rgba(255, 248, 238, 0.52);
   font-size: 0.68rem;
 }
@@ -234,11 +319,15 @@ h2 {
 
   .login-card {
     border-radius: 1.35rem;
-    padding: 1.55rem;
+    padding: 1.45rem;
   }
 
   .subtitle {
-    margin-bottom: 1.45rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .signal-row {
+    margin-bottom: 1.25rem;
   }
 
   .google-button {

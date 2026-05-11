@@ -12,17 +12,28 @@
   </video>
 
   <main class="page-shell" aria-labelledby="login-title">
+    <div class="ambient-frame" aria-hidden="true"></div>
+
     <section class="login-card" aria-label="SGR prototype login">
-      <p class="eyebrow">Welcome to</p>
-      <h1>SGR</h1>
-      <p class="subtitle">Story Generating Robot</p>
+      <div class="brand-lockup">
+        <p class="eyebrow">Welcome to</p>
+        <h1>SGR</h1>
+        <p class="subtitle">Story Generating Robot</p>
+      </div>
+
+      <div class="signal-row" aria-hidden="true">
+        <span>Story Lab</span>
+        <span>Robot Online</span>
+      </div>
 
       <div class="login-content">
         <h2 id="login-title">Login</h2>
         <p class="tagline">Enter the story engine.</p>
 
         <button class="google-button" type="button" aria-label="Continue with Google">
-          <span class="google-mark" aria-hidden="true">G</span>
+          <span class="google-mark" aria-hidden="true">
+            <span>G</span>
+          </span>
           <span>Continue with Google</span>
         </button>
 
