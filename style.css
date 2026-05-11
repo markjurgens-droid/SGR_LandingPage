@@ -97,7 +97,7 @@ body::after {
   max-height: calc(100vh - 2rem);
   max-height: calc(100dvh - 2rem);
   overflow: auto;
-  padding: clamp(1.65rem, 5vw, 2.75rem);
+  padding: clamp(2rem, 5.6vw, 3.25rem);
   text-align: center;
   border: 1px solid var(--glass-edge);
   border-radius: 1.85rem;
@@ -125,11 +125,26 @@ body::after {
 
 .brand-lockup {
   position: relative;
+  isolation: isolate;
+}
+
+.brand-lockup::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 0.15rem;
+  left: 8%;
+  z-index: -1;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 216, 137, 0.14), rgba(158, 232, 255, 0.08) 48%, transparent 72%);
+  filter: blur(1.4rem);
+  opacity: 0.78;
 }
 
 .eyebrow {
   margin: 0;
-  color: var(--soft);
+  color: rgba(255, 248, 238, 0.48);
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -152,19 +167,19 @@ h1 {
 }
 
 .subtitle {
-  margin-bottom: 0.72rem;
+  margin-bottom: 1rem;
   color: var(--muted);
   font-size: clamp(1rem, 4.2vw, 1.22rem);
   font-weight: 600;
 }
 
 .product-tagline {
-  max-width: 21rem;
-  margin: 0 auto clamp(1.35rem, 4vw, 1.7rem);
-  color: rgba(255, 248, 238, 0.78);
-  font-size: clamp(0.92rem, 3.2vw, 1.05rem);
+  max-width: 22rem;
+  margin: 0 auto clamp(1.8rem, 5vw, 2.25rem);
+  color: rgba(255, 248, 238, 0.86);
+  font-size: clamp(1rem, 3.5vw, 1.14rem);
   font-weight: 600;
-  line-height: 1.48;
+  line-height: 1.58;
   text-wrap: balance;
   text-shadow:
     0 0 1.2rem rgba(255, 248, 238, 0.12),
@@ -177,7 +192,7 @@ h1 {
   justify-content: center;
   gap: 0.7rem;
   min-height: 2rem;
-  margin-bottom: clamp(1.55rem, 5vw, 2rem);
+  margin-bottom: clamp(1.85rem, 5.4vw, 2.35rem);
   padding: 0.42rem 0.82rem;
   border: 1px solid rgba(158, 232, 255, 0.22);
   border-radius: 999px;
@@ -314,12 +329,11 @@ h1 {
 }
 
 .audience-note {
-  margin: 1rem 0 0;
-  color: rgba(255, 248, 238, 0.5);
+  margin: 1.05rem 0 0;
+  color: rgba(255, 248, 238, 0.46);
   font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 @keyframes pageFade {
@@ -361,19 +375,19 @@ h1 {
 
   .login-card {
     border-radius: 1.35rem;
-    padding: 1.45rem;
+    padding: 1.65rem;
   }
 
   .subtitle {
-    margin-bottom: 0.95rem;
+    margin-bottom: 0.85rem;
   }
 
   .product-tagline {
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.45rem;
   }
 
   .status-bubble {
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.55rem;
   }
 
   .google-button {
