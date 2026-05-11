@@ -109,41 +109,15 @@ input {
 }
 
 .brand-icon {
-  position: relative;
-  display: grid;
-  width: 2.8rem;
-  height: 2.8rem;
-  place-items: center;
-  border: 2px solid var(--gold-bright);
-  border-top: 0;
-  border-radius: 0.32rem 0.32rem 0.55rem 0.55rem;
-  color: var(--cream);
+  display: block;
+  width: 3.15rem;
+  height: 3.15rem;
 }
 
-.brand-icon::before,
-.brand-icon::after {
-  content: "✦";
-  position: absolute;
-  top: -0.78rem;
-  color: var(--cream);
-  font-size: 0.65rem;
-}
-
-.brand-icon::before {
-  left: 0.42rem;
-}
-
-.brand-icon::after {
-  right: 0.52rem;
-}
-
-.brand-icon span {
-  width: 1.9rem;
-  height: 1.55rem;
-  border: 0.22rem solid currentColor;
-  border-top: 0;
-  border-radius: 0 0 0.65rem 0.65rem;
-  transform: perspective(6rem) rotateX(18deg);
+.brand-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .brand-copy {
