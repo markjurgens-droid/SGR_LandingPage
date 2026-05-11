@@ -161,7 +161,8 @@ input {
   color: rgba(255, 246, 232, 0.88);
   font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .top-nav {
