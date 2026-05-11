@@ -137,7 +137,6 @@ body::after {
 }
 
 h1,
-h2,
 p {
   margin-top: 0;
 }
@@ -153,10 +152,23 @@ h1 {
 }
 
 .subtitle {
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.72rem;
   color: var(--muted);
   font-size: clamp(1rem, 4.2vw, 1.22rem);
   font-weight: 600;
+}
+
+.product-tagline {
+  max-width: 21rem;
+  margin: 0 auto clamp(1.35rem, 4vw, 1.7rem);
+  color: rgba(255, 248, 238, 0.78);
+  font-size: clamp(0.92rem, 3.2vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.48;
+  text-wrap: balance;
+  text-shadow:
+    0 0 1.2rem rgba(255, 248, 238, 0.12),
+    0 0 1.8rem rgba(158, 232, 255, 0.12);
 }
 
 .status-bubble {
@@ -165,7 +177,7 @@ h1 {
   justify-content: center;
   gap: 0.7rem;
   min-height: 2rem;
-  margin-bottom: clamp(1.15rem, 4vw, 1.45rem);
+  margin-bottom: clamp(1.55rem, 5vw, 2rem);
   padding: 0.42rem 0.82rem;
   border: 1px solid rgba(158, 232, 255, 0.22);
   border-radius: 999px;
@@ -212,29 +224,9 @@ h1 {
   animation: onlinePulse 1.8s ease-out infinite;
 }
 
-.product-tagline {
-  max-width: 22rem;
-  margin: 0 auto clamp(1.75rem, 5vw, 2.25rem);
-  color: rgba(255, 248, 238, 0.9);
-  font-size: clamp(1.08rem, 3.8vw, 1.32rem);
-  font-weight: 700;
-  line-height: 1.42;
-  text-wrap: balance;
-  text-shadow:
-    0 0 1.35rem rgba(247, 216, 137, 0.2),
-    0 0 2rem rgba(158, 232, 255, 0.14);
-}
-
 .login-content {
   position: relative;
-  padding-top: 1.45rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-h2 {
-  margin-bottom: 1rem;
-  font-size: clamp(1.75rem, 7vw, 2.35rem);
-  line-height: 1;
+  padding-top: 0;
 }
 
 .google-button {
@@ -293,29 +285,6 @@ h2 {
   transform: translateY(0);
 }
 
-.signup-link {
-  display: inline-flex;
-  margin-top: 0.95rem;
-  color: var(--gold);
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-decoration: none;
-  text-underline-offset: 0.22em;
-  transition: color 180ms ease, text-shadow 180ms ease;
-}
-
-.signup-link:hover {
-  color: #fff7d8;
-  text-decoration: underline;
-  text-shadow: 0 0 1.2rem rgba(247, 216, 137, 0.34);
-}
-
-.signup-link:focus-visible {
-  outline: 3px solid rgba(158, 232, 255, 0.9);
-  outline-offset: 4px;
-  border-radius: 0.35rem;
-}
-
 .google-mark {
   display: grid;
   flex: 0 0 auto;
@@ -342,6 +311,15 @@ h2 {
   color: var(--gold);
   font-size: 0.92rem;
   font-weight: 600;
+}
+
+.audience-note {
+  margin: 1rem 0 0;
+  color: rgba(255, 248, 238, 0.5);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
 }
 
 @keyframes pageFade {
@@ -390,12 +368,12 @@ h2 {
     margin-bottom: 0.95rem;
   }
 
-  .status-bubble {
-    margin-bottom: 1rem;
+  .product-tagline {
+    margin-bottom: 1.2rem;
   }
 
-  .product-tagline {
-    margin-bottom: 1.45rem;
+  .status-bubble {
+    margin-bottom: 1.35rem;
   }
 
   .google-button {
