@@ -195,12 +195,6 @@ h2 {
   line-height: 1;
 }
 
-.tagline {
-  margin-bottom: 1.35rem;
-  color: var(--muted);
-  font-size: 1rem;
-}
-
 .google-button {
   position: relative;
   display: inline-flex;
@@ -255,6 +249,29 @@ h2 {
 
 .google-button:active {
   transform: translateY(0);
+}
+
+.signup-link {
+  display: inline-flex;
+  margin-top: 0.95rem;
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+.signup-link:hover {
+  color: #fff7d8;
+  text-decoration: underline;
+  text-shadow: 0 0 1.2rem rgba(247, 216, 137, 0.34);
+}
+
+.signup-link:focus-visible {
+  outline: 3px solid rgba(158, 232, 255, 0.9);
+  outline-offset: 4px;
+  border-radius: 0.35rem;
 }
 
 .google-mark {
