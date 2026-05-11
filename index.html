@@ -7,46 +7,157 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <video autoplay muted loop playsinline class="bg-video" aria-hidden="true">
-    <source src="okayrobo.mp4" type="video/mp4">
-  </video>
+  <div class="fantasy-bg" aria-hidden="true">
+    <div class="sunset-glow"></div>
+    <div class="dragon-figure">
+      <span class="dragon-wing wing-left"></span>
+      <span class="dragon-wing wing-right"></span>
+      <span class="dragon-body"></span>
+      <span class="dragon-head"></span>
+      <span class="rider"></span>
+      <span class="tail"></span>
+    </div>
+    <div class="cliff cliff-left"></div>
+    <div class="cliff cliff-right"></div>
+  </div>
 
-  <main class="page-shell" aria-labelledby="sgr-title">
-    <section class="login-card" aria-label="Enter SGR reading adventures">
-      <div class="brand-lockup">
-        <p class="eyebrow">Welcome to</p>
-        <h1 id="sgr-title">SGR</h1>
-        <p class="subtitle">Story Generating Robot</p>
-        <p class="product-tagline">Reading adventures that grow with your reader.</p>
-      </div>
-
-      <div class="status-bubble" aria-hidden="true">
-        <span class="robot-status">
-          <span class="status-dot"></span>
-          Robot Online
+  <div class="page-shell">
+    <header class="site-header" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="SGR home">
+        <span class="brand-icon" aria-hidden="true">
+          <span></span>
         </span>
-      </div>
+        <span class="brand-copy">
+          <strong>SGR</strong>
+          <small>STORY &bull; GROW &bull; REACH</small>
+        </span>
+      </a>
 
-      <div class="login-content">
-        <button class="google-button" type="button" aria-label="Continue with Google">
-          <span class="google-mark" aria-hidden="true">
-            <span>G</span>
-          </span>
-          <span>Continue with Google</span>
-        </button>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#about">About SGR</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="signup-button" href="#signup">Sign Up</a>
+      </nav>
+    </header>
 
-        <nav class="audience-note" aria-label="Audience options">
-          <a href="#parent">Parent</a>
-          <span aria-hidden="true">&middot;</span>
-          <a href="#student">Student</a>
-          <span aria-hidden="true">&middot;</span>
-          <a href="#teacher">Teacher</a>
-        </nav>
+    <main class="hero-layout" aria-labelledby="hero-title">
+      <section class="hero-copy">
+        <p class="spark-label" aria-hidden="true">✦</p>
+        <h1 id="hero-title">Stories that grow with your child.</h1>
+        <p class="hero-text">SGR is an interactive reading and learning platform for curious minds of all ages.</p>
 
-        <p class="login-message" role="status" aria-live="polite"></p>
-      </div>
+        <div class="hero-actions">
+          <a class="primary-cta" href="#start">
+            Start Reading
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="secondary-cta" href="#tour">
+            <span class="play-icon" aria-hidden="true"></span>
+            See the Adventure
+          </a>
+        </div>
+        <p class="tour-note">Watch a quick tour (1 min)</p>
+
+        <figure class="quote-block">
+          <blockquote>“The more you read, the farther you’ll go.”</blockquote>
+        </figure>
+      </section>
+
+      <section class="auth-card" aria-labelledby="login-heading">
+        <div class="auth-heading">
+          <h2 id="login-heading">Welcome Back! <span aria-hidden="true">✦</span></h2>
+          <p>Log in to continue your journey.</p>
+        </div>
+
+        <form class="login-form" action="#" method="post">
+          <label class="field">
+            <span class="field-icon" aria-hidden="true">◎</span>
+            <span class="sr-only">Email or Username</span>
+            <input type="text" name="email" placeholder="Email or Username" autocomplete="username">
+          </label>
+
+          <label class="field">
+            <span class="field-icon" aria-hidden="true">□</span>
+            <span class="sr-only">Password</span>
+            <input type="password" name="password" placeholder="Password" autocomplete="current-password">
+            <button class="password-toggle" type="button" aria-label="Show password">⌕</button>
+          </label>
+
+          <div class="form-row">
+            <label class="remember">
+              <input type="checkbox" name="remember" checked>
+              <span>Remember me</span>
+            </label>
+            <a href="#forgot">Forgot password?</a>
+          </div>
+
+          <button class="login-button" type="submit">Log In</button>
+
+          <div class="divider" role="presentation">
+            <span></span>
+            <em>or</em>
+            <span></span>
+          </div>
+
+          <button class="provider-button" type="button">
+            <span class="google-logo" aria-hidden="true">G</span>
+            Continue with Google
+          </button>
+
+          <button class="provider-button" type="button">
+            <span class="microsoft-logo" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+            Continue with Microsoft
+          </button>
+
+          <p class="signup-line">Don’t have an account? <a href="#signup">Sign up</a></p>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <section class="feature-strip" id="features" aria-label="SGR features">
+      <article>
+        <span class="feature-icon" aria-hidden="true">▥</span>
+        <div>
+          <h3>Interactive Stories</h3>
+          <p>Engaging books and stories that come to life.</p>
+        </div>
+      </article>
+      <article>
+        <span class="feature-icon" aria-hidden="true">◇</span>
+        <div>
+          <h3>Learn &amp; Grow</h3>
+          <p>Educational tools and activities for every learner.</p>
+        </div>
+      </article>
+      <article>
+        <span class="feature-icon" aria-hidden="true">☆</span>
+        <div>
+          <h3>Track Progress</h3>
+          <p>Monitor growth and celebrate achievements.</p>
+        </div>
+      </article>
+      <article>
+        <span class="feature-icon" aria-hidden="true">☷</span>
+        <div>
+          <h3>Safe &amp; Supportive</h3>
+          <p>A secure space for kids to explore and grow.</p>
+        </div>
+      </article>
     </section>
-  </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2025 SGR. All rights reserved.</p>
+      <span aria-hidden="true">·</span>
+      <a href="#privacy">Privacy Policy</a>
+      <span aria-hidden="true">|</span>
+      <a href="#terms">Terms of Service</a>
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>

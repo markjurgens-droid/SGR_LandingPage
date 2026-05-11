@@ -1,21 +1,24 @@
-const googleButton = document.querySelector(".google-button");
-const loginMessage = document.querySelector(".login-message");
-const backgroundVideo = document.querySelector(".bg-video");
-const videoSource = backgroundVideo.querySelector("source");
+const loginForm = document.querySelector(".login-form");
+const formMessage = document.querySelector(".form-message");
+const providerButtons = document.querySelectorAll(".provider-button");
+const passwordInput = document.querySelector('input[name="password"]');
+const passwordToggle = document.querySelector(".password-toggle");
 
-googleButton.addEventListener("click", () => {
-  console.log("Google login placeholder clicked");
-  loginMessage.textContent = "Google login coming soon.";
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formMessage.textContent = "Login experience coming soon.";
 });
 
-backgroundVideo.addEventListener("canplay", () => {
-  document.body.classList.add("video-ready");
+providerButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const provider = button.textContent.trim().replace("Continue with ", "");
+    console.log(`${provider} login placeholder clicked`);
+    formMessage.textContent = `${provider} login coming soon.`;
+  });
 });
 
-backgroundVideo.addEventListener("error", () => {
-  document.body.classList.add("video-failed");
-});
-
-videoSource.addEventListener("error", () => {
-  document.body.classList.add("video-failed");
+passwordToggle.addEventListener("click", () => {
+  const showingPassword = passwordInput.type === "text";
+  passwordInput.type = showingPassword ? "password" : "text";
+  passwordToggle.setAttribute("aria-label", showingPassword ? "Show password" : "Hide password");
 });
