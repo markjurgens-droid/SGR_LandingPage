@@ -160,27 +160,57 @@ h1 {
   font-weight: 600;
 }
 
-.signal-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.55rem;
-  margin-bottom: clamp(1.55rem, 5vw, 2rem);
-}
-
-.signal-row span {
+.status-bubble {
   display: inline-flex;
   align-items: center;
-  min-height: 1.75rem;
-  padding: 0.35rem 0.72rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 2rem;
+  margin-bottom: clamp(1.55rem, 5vw, 2rem);
+  padding: 0.42rem 0.82rem;
+  border: 1px solid rgba(158, 232, 255, 0.22);
   border-radius: 999px;
-  color: rgba(255, 248, 238, 0.72);
-  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 248, 238, 0.76);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(158, 232, 255, 0.08)),
+    rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 1.4rem rgba(158, 232, 255, 0.08);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.status-label,
+.robot-status {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.status-divider {
+  width: 1px;
+  height: 0.95rem;
+  background: rgba(255, 248, 238, 0.22);
+}
+
+.robot-status {
+  gap: 0.4rem;
+  color: rgba(206, 255, 222, 0.92);
+  text-shadow: 0 0 1rem rgba(109, 255, 168, 0.28);
+}
+
+.status-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #76ff9f;
+  box-shadow:
+    0 0 0 0 rgba(118, 255, 159, 0.42),
+    0 0 0.75rem rgba(118, 255, 159, 0.72);
+  animation: onlinePulse 1.8s ease-out infinite;
 }
 
 .login-content {
@@ -320,6 +350,26 @@ h2 {
   }
 }
 
+@keyframes onlinePulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(118, 255, 159, 0.5),
+      0 0 0.75rem rgba(118, 255, 159, 0.72);
+  }
+
+  70% {
+    box-shadow:
+      0 0 0 0.45rem rgba(118, 255, 159, 0),
+      0 0 0.95rem rgba(118, 255, 159, 0.78);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(118, 255, 159, 0),
+      0 0 0.75rem rgba(118, 255, 159, 0.72);
+  }
+}
+
 @media (max-width: 440px) {
   .page-shell {
     padding: 1rem;
@@ -334,7 +384,7 @@ h2 {
     margin-bottom: 0.95rem;
   }
 
-  .signal-row {
+  .status-bubble {
     margin-bottom: 1.25rem;
   }
 
