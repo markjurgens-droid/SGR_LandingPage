@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGR | Story Generating Robot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video autoplay muted loop playsinline class="bg-video" aria-hidden="true">
+    <source src="okayrobo.mp4" type="video/mp4">
+  </video>
+
+  <main class="page-shell" aria-labelledby="login-title">
+    <section class="login-card" aria-label="SGR prototype login">
+      <p class="eyebrow">Welcome to</p>
+      <h1>SGR</h1>
+      <p class="subtitle">Story Generating Robot</p>
+
+      <div class="login-content">
+        <h2 id="login-title">Login</h2>
+        <p class="tagline">Enter the story engine.</p>
+
+        <button class="google-button" type="button" aria-label="Continue with Google">
+          <span class="google-mark" aria-hidden="true">G</span>
+          <span>Continue with Google</span>
+        </button>
+
+        <p class="login-message" role="status" aria-live="polite"></p>
+      </div>
+
+      <p class="prototype-note">Prototype login page</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
