@@ -580,6 +580,28 @@ p {
   filter: drop-shadow(0 0 0.35rem rgba(255, 246, 232, 0.68)) drop-shadow(0 0 0.75rem rgba(247, 189, 76, 0.58));
 }
 
+.growth-chevron-icon {
+  width: 2.45rem;
+  height: 2.45rem;
+  font-size: 0;
+}
+
+.growth-chevron-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.growth-chevron-icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.7rem rgba(247, 189, 76, 0.24));
+}
+
 .progress-star-icon {
   width: 2.45rem;
   height: 2.45rem;
