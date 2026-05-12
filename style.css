@@ -544,6 +544,47 @@ p {
   filter: drop-shadow(0 0 0.35rem rgba(255, 246, 232, 0.72)) drop-shadow(0 0 0.8rem rgba(247, 189, 76, 0.66));
 }
 
+.family-time-icon {
+  width: 2.55rem;
+  height: 2.15rem;
+  font-size: 0;
+}
+
+.family-time-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.family-roof,
+.family-home,
+.family-book {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.family-roof,
+.family-home {
+  stroke-width: 2.3;
+}
+
+.family-book {
+  stroke-width: 1.7;
+  opacity: 0.82;
+}
+
+.family-head {
+  fill: currentColor;
+}
+
+.family-spark {
+  fill: var(--cream);
+  filter: drop-shadow(0 0 0.35rem rgba(255, 246, 232, 0.68)) drop-shadow(0 0 0.75rem rgba(247, 189, 76, 0.58));
+}
+
 .feature-strip h3 {
   margin-bottom: 0.25rem;
   color: var(--gold-bright);
