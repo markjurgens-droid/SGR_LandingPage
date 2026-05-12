@@ -339,10 +339,13 @@ p {
 }
 
 .field-icon {
+  flex: 0 0 2.45rem;
   width: 2.45rem;
+  height: 1.25rem;
   color: rgba(255, 246, 232, 0.82);
-  text-align: center;
-  font-size: 1.25rem;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
 }
 
 .field input {
@@ -359,11 +362,23 @@ p {
 }
 
 .password-toggle {
+  display: grid;
+  flex: 0 0 2.45rem;
   width: 2.45rem;
+  height: 100%;
+  place-items: center;
   border: 0;
   color: rgba(255, 246, 232, 0.76);
   background: transparent;
   cursor: pointer;
+}
+
+.password-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
 }
 
 .form-row {
