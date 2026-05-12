@@ -504,8 +504,8 @@ p {
 }
 
 .story-book-icon {
-  width: 2.55rem;
-  height: 2.15rem;
+  width: 2.45rem;
+  height: 2.45rem;
   font-size: 0;
 }
 
@@ -526,7 +526,7 @@ p {
 }
 
 .book-page {
-  stroke-width: 2.4;
+  stroke-width: 2.3;
 }
 
 .book-spine {
@@ -537,11 +537,6 @@ p {
 .page-line {
   stroke-width: 1.25;
   opacity: 0.56;
-}
-
-.story-spark {
-  fill: var(--cream);
-  filter: drop-shadow(0 0 0.35rem rgba(255, 246, 232, 0.72)) drop-shadow(0 0 0.8rem rgba(247, 189, 76, 0.66));
 }
 
 .family-time-icon {
